@@ -179,6 +179,9 @@ OpenCode можно запускать в своём репозитории на
    ![Блок Personal API keys на странице Account settings с кнопкой Add API key](/img/docs/img-241--opencode-personal-api-keys.png)
 
 4. В поле **Workspace** выберите пространство, которое будет платить за запросы агента. Если у вас есть доступ к **Hexlet Students**, выберите это пространство, и запросы пойдут из бюджета курса. Пространство с вашим личным аккаунтом платит из вашего баланса.
+
+   ![Открытый список Workspace в окне Add API key с пунктами Personal и Hexlet Students](/img/docs/img-243--opencode-api-key-workspace.png)
+
 5. В поле **Key name** напишите понятное имя, например `github-actions`.
 6. В поле **Expiration** оставьте **90 days**. В списке есть и другие сроки, но ключ с вариантом **Never** живёт вечно, и про него легко забыть.
 7. В поле **Permissions** оставьте **Models only**. Агенту в GitHub Actions нужно только вызывать модели.
