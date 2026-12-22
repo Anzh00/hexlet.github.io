@@ -172,11 +172,17 @@ OpenCode  Personal                    stored
 
 OpenCode можно запускать в своём репозитории на GitHub. Агент работает на серверах GitHub и отвечает на комментарий в задаче или пулреквесте, а воркфлоу можно настроить и на запуск по каждому пулреквесту или по расписанию. Воркфлоу ставит OpenCode пакетом `@opencode/cli` и вызывает агента командой `opencode run`, как описано в [разделе про CI документации OpenCode](https://opencode.ai/docs/cli/commands/#ci).
 
-Готовые воркфлоу лежат в репозитории [opencode-github-workflows](https://github.com/hexlet-components/opencode-github-workflows). Агент там отвечает на команду `/oc` ([opencode.yml](https://github.com/hexlet-components/opencode-github-workflows/blob/main/.github/workflows/opencode.yml)), разбирает новые задачи, проверяет пулреквесты и раз в неделю проводит аудит, а на вкладке Actions видно, как прошли эти запуски. Репозиторий публичный, поэтому агента в нём может вызвать только тот, чей логин записан в переменной `AGENT_USERS`. Если копируете воркфлоу к себе, замените эту проверку условием на владельца репозитория `github.event.comment.user.login == github.repository_owner`.
+В учебном репозитории [opencode-github-workflows](https://github.com/hexlet-components/opencode-github-workflows) агент отвечает на команду `/oc`, разбирает новые задачи, проверяет пулреквесты и раз в неделю проводит аудит. Результаты запусков видны на вкладке **Actions**.
 
-Воркфлоу нужны два секрета. Первый это ключ модели, о нём рассказано ниже. Второй нужен, когда агент отправляет ветку или открывает пулреквест. Комментарии агент публикует через встроенный токен `GITHUB_TOKEN`, а события от этого токена новых воркфлоу не запускают. Поэтому ответ агента с командой `/oc` не вызывает агента повторно, но и на пулреквесте, открытом этим токеном, не запустятся проверки и ревью. Для веток и пулреквестов выпустите в GitHub [fine-grained personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) и сохраните его в секрет `AGENT_GITHUB_TOKEN`. Дайте токену доступ только к своему репозиторию и права на чтение и запись для **Contents** и **Pull requests**, больше ничего. Подробнее о встроенном токене написано в [документации GitHub](https://docs.github.com/en/actions/concepts/security/github_token).
+Если вы скопировали эти воркфлоу, откройте **Settings → Secrets and variables → Actions → Variables** и создайте переменную репозитория `AGENT_USERS`. Впишите свой логин на GitHub в виде JSON-массива, например `["octocat"]`. Без этой переменной [воркфлоу для комментариев](https://github.com/hexlet-components/opencode-github-workflows/blob/main/.github/workflows/opencode.yml) пропустит даже команду владельца репозитория.
 
-Модель задаётся флагом `--model`, и от её провайдера зависит имя секрета с ключом. Для `opencode/<модель>` нужен секрет `OPENCODE_API_KEY`. Модели других провайдеров ждут ключ в своей переменной окружения, например `OPENAI_API_KEY` или `ANTHROPIC_API_KEY`.
+Для работы агента нужны два секрета. Первый хранит ключ модели. Второй нужен, чтобы агент мог отправить ветку и открыть пулреквест с автоматическими проверками.
+
+Комментарии агент публикует через встроенный токен `GITHUB_TOKEN`. Даже если ответ содержит `/oc`, такой комментарий не вызовет агента повторно. Для пулреквестов [GitHub делает исключение](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs). Если воркфлоу через `GITHUB_TOKEN` открывает пулреквест, добавляет коммиты в его ветку или заново открывает закрытый пулреквест, проверки по событию `pull_request` ждут одобрения. Участник с правом записи может запустить их кнопкой **Approve workflows to run**.
+
+Чтобы проверки запускались автоматически, выпустите в GitHub [fine-grained personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) и сохраните его в секрете `AGENT_GITHUB_TOKEN`. Дайте токену доступ только к своему репозиторию и права на чтение и запись для **Contents** и **Pull requests**.
+
+Флаг `--model` принимает идентификатор модели вместе с именем провайдера. Команда `opencode models` в терминале выводит доступные идентификаторы. Например, для `--model opencode/deepseek-v4.1-flash` нужен секрет `OPENCODE_API_KEY`. Модели других провайдеров ждут ключ в своей переменной окружения, например `OPENAI_API_KEY` или `ANTHROPIC_API_KEY`.
 
 Секрет добавляется в репозитории на GitHub: **Settings → Secrets and variables → Actions**, кнопка **New repository secret**.
 
@@ -215,7 +221,7 @@ OpenCode можно запускать в своём репозитории на
 
 ## Если остались вопросы
 
-Студентам с доступом к **Hexlet Students** отвечает куратор. Остальным поможет поддержка: support@hexlet.io.
+Студентам с доступом к **Hexlet Students** отвечает куратор. Остальные вопросы можно отправить в поддержку по адресу [support@hexlet.io](mailto:support@hexlet.io).
 
 ## Полезные ссылки
 
