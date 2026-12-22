@@ -78,7 +78,7 @@ OpenCode спросит способ входа:
 ◐  Waiting for authorization.
 ```
 
-Откройте адрес в браузере, проверьте код и войдите через Google, GitHub или по почте. После подтверждения команда завершится сама. Внутри OpenCode то же самое делает команда `/connect`.
+Откройте адрес в браузере, проверьте код и войдите через Google, GitHub или по почте. На странице **Approve sign-in** в поле **Team** выберите пространство, из которого пойдут запросы, и нажмите **Approve**. После подтверждения команда завершится сама. Внутри OpenCode то же самое делает команда `/connect`.
 
 ![Страница входа в OpenCode Console: кнопки Continue with Google, Continue with GitHub и Continue with email](/img/docs/img-208--opencode-console-login.png)
 
@@ -91,7 +91,7 @@ opencode auth list
 В выводе стоит интеграция, имя пространства и статус `stored`:
 
 ```text
-OpenCode  Default                     stored
+OpenCode  Personal                    stored
 ```
 
 Оплата и расход живут в кабинете [opencode.ai/console](https://opencode.ai/console). Ключ другого провайдера, например OpenAI или Anthropic, подключается той же командой `/connect`.
@@ -132,9 +132,11 @@ OpenCode  Default                     stored
 
 1. Откройте [opencode.ai/console](https://opencode.ai/console). По умолчанию там открывается ваше личное пространство. В переключателе пространств в левом верхнем углу выберите **Hexlet Students**.
 
-   ![Переключатель пространств в левом верхнем углу кабинета с выбранным Hexlet Students и блок Connect OpenCode CLI с командами для V2 и V1](/img/docs/img-210--opencode-workspace-switch.png)
+   ![Переключатель пространств в левом верхнем углу кабинета с пунктами Personal и Hexlet Students, выбран Hexlet Students](/img/docs/img-210--opencode-workspace-switch.png)
 
-2. В терминале выполните `opencode auth login opencode` и войдите через браузер с той же почтой.
+2. В терминале выполните `opencode auth login opencode` и войдите через браузер с той же почтой. На странице **Approve sign-in** сверьте код с терминалом и выберите в поле **Team** пространство **Hexlet Students**. Там может стоять **Personal**, и тогда OpenCode подключится к личному пространству без моделей курса. Затем нажмите **Approve**.
+
+   ![Страница Approve sign-in: в поле Team выбрано Hexlet Students, ниже код устройства и кнопка Approve](/img/docs/img-244--opencode-approve-sign-in.png)
 
 3. Проверьте подключение командой `opencode auth list`. В выводе должна быть строка с **Hexlet Students**:
 
@@ -142,27 +144,27 @@ OpenCode  Default                     stored
    OpenCode  Hexlet Students             stored
    ```
 
-4. Запустите OpenCode и выберите модель командой `/models`.
+4. Запустите OpenCode и выберите модель командой `/models`. Модели пространства стоят в группе **OpenCode API**. Имени **Hexlet Students** в этом списке нет, пространство проверяется предыдущим шагом.
 
-![Список моделей в OpenCode: у каждой модели подпись Hexlet Students / OpenCode](/img/docs/img-211--opencode-models-hexlet-students.png)
+![Список моделей в OpenCode: группа OpenCode API с моделями пространства](/img/docs/img-211--opencode-models-hexlet-students.png)
 
 Для проверки напишите агенту `ping`, он должен ответить.
 
 ![Ответ агента pong на сообщение ping в пространстве Hexlet Students](/img/docs/img-212--opencode-ping.png)
 
-Если OpenCode просит оплату, активен аккаунт личного пространства. Переключитесь командой `opencode auth switch` и выберите **Hexlet Students**. Если пространства **Hexlet Students** нет в переключателе, почта входа не совпала с анкетой: напишите куратору, с какой почты вы вошли.
+Если OpenCode просит оплату, активно личное пространство. Повторите `opencode auth login opencode` и выберите **Hexlet Students** в поле **Team**. Когда подключены оба пространства, между ними переключает команда `opencode auth switch`. Если пространства **Hexlet Students** нет в переключателе, почта входа не совпала с анкетой: напишите куратору, с какой почты вы вошли.
 
-![Кабинет OpenCode в личном пространстве Default: этот вариант неверный](/img/docs/img-213--opencode-workspace-default.png)
+В личном пространстве кабинет показывает **Personal** в левом верхнем углу и нулевой баланс. Доступа к моделям курса там нет.
 
-![Кабинет OpenCode в пространстве Hexlet Students: этот вариант верный](/img/docs/img-214--opencode-workspace-hexlet-students.png)
+![Кабинет OpenCode в личном пространстве Personal с надписью No credits left](/img/docs/img-213--opencode-workspace-default.png)
 
 В OpenCode список подключений открывает команда `/connect`. У активного аккаунта курса рядом с **OpenCode** стоит **Hexlet Students**.
 
-![Окно Connect an integration в OpenCode: строка OpenCode Console с подписью Hexlet Students](/img/docs/img-215--opencode-connect-integration.png)
+![Окно Connect an integration в OpenCode: строка OpenCode с подписью Hexlet Students](/img/docs/img-215--opencode-connect-integration.png)
 
 ### Лимит
 
-У каждого студента в пространстве **Hexlet Students** есть личный бюджет $20 в месяц. Из него оплачивается и работа в терминале, и запросы агента в GitHub Actions. Бюджет обновляется первого числа каждого месяца. Остаток виден в кабинете в разделе **Usage → My usage**, в блоке **Monthly budget**. Отдельные запросы с ценой лежат в разделе **Logs → Requests**. Оба раздела открываются из меню слева.
+У каждого студента в пространстве **Hexlet Students** есть личный бюджет $20 в месяц. Из него оплачивается и работа в терминале, и запросы агента в GitHub Actions. Бюджет обновляется первого числа каждого месяца. Остаток виден в кабинете в разделе **Usage**, в блоке **Monthly budget**. Отдельные запросы с ценой лежат в разделе **Logs → Requests**. Оба раздела открываются из меню слева. В OpenCode остаток показывает строка **Limit** на боковой панели сессии.
 
 Агент в GitHub Actions запускается сам на каждый пулреквест, комментарий или по расписанию, поэтому расход копится незаметно. Одно ревью пулреквеста моделью `kimi-k3` стоит от $0.20 до $0.45, и активный день проверок может съесть весь бюджет. Для автоматических проверок берите в воркфлоу модель `opencode/deepseek-v4.1-flash`, она справляется с ревью и стоит намного дешевле. Сильную модель оставьте для терминала, где вы видите каждый запрос.
 
@@ -183,20 +185,20 @@ OpenCode можно запускать в своём репозитории на
 **Ключ нужен для любой модели.** Для моделей `opencode/…` вы выпускаете его сами в кабинете OpenCode, для остальных моделей в кабинете провайдера.
 
 1. Откройте [opencode.ai/console](https://opencode.ai/console) и войдите в свой аккаунт.
-2. Нажмите на кружок с первой буквой вашей почты в правом верхнем углу и выберите **Account**.
+2. В меню слева откройте **Account**. В личном пространстве этот пункт лежит внутри раздела **Settings**.
 3. В блоке **Personal API keys** в нижней части страницы нажмите **Add API key**. Если кабинет покажет окно **Sign in again to continue**, нажмите **Sign in again**, войдите ещё раз и снова нажмите **Add API key**.
 
-   ![Блок Personal API keys на странице Account settings с кнопкой Add API key](/img/docs/img-241--opencode-personal-api-keys.png)
+   ![Блок Personal API keys на странице Account с кнопкой Add API key](/img/docs/img-241--opencode-personal-api-keys.png)
 
-4. В поле **Workspace** выберите пространство, которое будет платить за запросы агента. Если у вас есть доступ к **Hexlet Students**, выберите это пространство, и запросы пойдут из бюджета курса. Пространство с вашим личным аккаунтом платит из вашего баланса.
+4. В поле **Workspace** проверьте пространство, которое будет платить за запросы агента. Если у вас есть доступ к **Hexlet Students**, выберите это пространство, и запросы пойдут из бюджета курса. Пространство с вашим личным аккаунтом платит из вашего баланса.
 
    ![Открытый список Workspace в окне Add API key с пунктами Personal и Hexlet Students](/img/docs/img-243--opencode-api-key-workspace.png)
 
 5. В поле **Key name** напишите понятное имя, например `github-actions`.
 6. В поле **Expiration** оставьте **90 days**. В списке есть и другие сроки, но ключ с вариантом **Never** живёт вечно, и про него легко забыть.
-7. В поле **Permissions** оставьте **Models only**. Агенту в GitHub Actions нужно только вызывать модели.
+7. В поле **Permissions** уже отмечено **Models**, снять эту галочку нельзя. **MCP servers** и **Skills and Instructions** не отмечайте, агенту в GitHub Actions нужно только вызывать модели.
 
-   ![Окно Add API key: пространство Hexlet Students, имя github-actions, срок 90 days, права Models only, кнопка Create](/img/docs/img-242--opencode-add-api-key.png)
+   ![Окно Add API key: пространство Hexlet Students, имя github-actions, срок 90 days, отмечено только право Models, кнопка Create](/img/docs/img-242--opencode-add-api-key.png)
 
 8. Нажмите **Create** и сразу скопируйте ключ в секрет `OPENCODE_API_KEY`, кабинет показывает его один раз. Пустой секрет роняет запуск на аутентификации.
 
